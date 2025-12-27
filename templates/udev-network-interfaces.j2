@@ -1,0 +1,6 @@
+
+# {{ansible_managed}}
+
+{% for item in network_ether_interfaces %}
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="{{ item.hwaddr |lower }}", NAME="{{ item.device }}"
+{% endfor %}

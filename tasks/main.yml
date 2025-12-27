@@ -1,0 +1,20 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for ansible-udev-network
+
+
+# - name: Clear udev rules
+#   ansible.builtin.file:
+#     path: /etc/udev/rules.d/70-persistent-net.rules
+#     state: absent 
+#   when: udev_rename_netiface_clear
+#   tags: clear
+
+- name: Create udev rules for network interfaces  
+  ansible.builtin.template:
+    src: udev-network-interfaces.j2
+    dest: /etc/udev/rules.d/10-persistent-net.rules
+    mode: '0644'
+  when: not udev_rename_netiface_clear and network_ether_interfaces | length > 0
+  tags: create
+  notify: Reload udev rules

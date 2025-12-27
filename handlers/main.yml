@@ -1,0 +1,14 @@
+#SPDX-License-Identifier: MIT-0
+---
+# handlers file for ansible-udev-network
+
+- name: Reload udev rules
+  ansible.builtin.command: udevadm control --reload-rules
+  become: true
+  notify: Trigger udev
+  tags: reload
+
+- name: Trigger udev
+  ansible.builtin.command: udevadm trigger --type=devices --subsystem-match=net
+  become: true
+  tags: trigger
